@@ -1,0 +1,8 @@
+{
+  "name": "PropLens – See Beyond the Property",
+  "description": "Jaipur property investment insights platform featuring rental yield analytics, locality trends, side-by-side comparisons, and rule-based LensAI guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
