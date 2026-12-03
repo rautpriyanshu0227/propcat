@@ -119,7 +119,7 @@ export function ComparePage({ compareIds, onChangeCompareId }: ComparePageProps)
               Side-by-Side Comparison <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#4A2F27]">
-              Compare Any Two <span className="proper-j">J</span>aipur Homes
+              Compare Any Two Jaipur Homes
             </h1>
           </div>
 

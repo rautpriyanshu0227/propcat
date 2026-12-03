@@ -10,7 +10,7 @@ import {
   type PropertyType,
 } from '../data/properties';
 
-export interface PurrSightMessage {
+export interface PropAIMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
@@ -40,7 +40,7 @@ function formatPropertyLine(p: PropertyMetrics): string {
   return `${p.title} (${p.locality} · ${p.propertyType} · ${p.bhk} BHK): ${formatINRCompact(p.price)}, rent ${formatINRExact(p.monthlyRent)}/mo, ${p.rentalYield}% yield, Score ${p.investmentScore}/100.`;
 }
 
-export function answerWithPurrSight(rawQuery: string): {
+export function answerWithPropAI(rawQuery: string): {
   text: string;
   highlights: string[];
   matchedProperties: PropertyMetrics[];
@@ -51,7 +51,7 @@ export function answerWithPurrSight(rawQuery: string): {
 
   if (!query) {
     return {
-      text: `Ask PurrSight AI about Jaipur homes, neighbourhood yields, budgets (₹15L–₹6Cr), or return formulas.`,
+      text: `Ask Prop AI about Jaipur homes, neighbourhood yields, budgets (₹15L–₹6Cr), or return formulas.`,
       highlights: [],
       matchedProperties: [],
     };
@@ -79,7 +79,7 @@ export function answerWithPurrSight(rawQuery: string): {
     }
 
     return {
-      text: `Gross Rental Yield = (Annual Rent ÷ Property Price) × 100, where Annual Rent = Monthly Rent × 12. In our illustrative dataset, ${topProp.title} in ${topProp.locality} earns ${formatINRExact(topProp.monthlyRent)}/mo (${formatINRExact(topProp.annualRent)}/yr) on ${formatINRCompact(topProp.price)}, yielding ${topProp.rentalYield}%.`,
+      text: `Gross Rental Yield = (Annual Rent ÷ Property Price) × 100, where Annual Rent = Monthly Rent × 12. In our illustrative index, ${topProp.title} in ${topProp.locality} earns ${formatINRExact(topProp.monthlyRent)}/mo (${formatINRExact(topProp.annualRent)}/yr) on ${formatINRCompact(topProp.price)}, yielding ${topProp.rentalYield}%.`,
       highlights: [
         'Rental Yield = (Annual Rent ÷ Property Price) × 100',
         formatPropertyLine(topProp),
@@ -113,7 +113,7 @@ export function answerWithPurrSight(rawQuery: string): {
         text: `Comparing ${first.locality} and ${second.locality} (illustrative sample data): ${first.locality} averages ${first.avgYield}% yield at ₹${first.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft, while ${second.locality} averages ${second.avgYield}% yield at ₹${second.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft. ${higherYield.locality} leads on yield, while ${lowerPrice.locality} has the lower ₹/sq ft entry.`,
         highlights: targets.map(
           (s) =>
-            `${s.locality} (${s.propertyCount} homes): ${s.avgYield}% avg yield · ₹${s.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft · ${s.avgCagr}% CAGR`
+            `${s.locality}: ${s.avgYield}% avg yield · ₹${s.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft · ${s.avgCagr}% CAGR`
         ),
         matchedProperties: sampleTop,
       };
@@ -125,7 +125,7 @@ export function answerWithPurrSight(rawQuery: string): {
         .slice(0, 5)
         .map(
           (s) =>
-            `${s.locality}: ${s.avgYield}% yield · ₹${s.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft (${s.propertyCount} listings)`
+            `${s.locality}: ${s.avgYield}% yield · ₹${s.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft`
         ),
       matchedProperties: [],
     };
@@ -168,14 +168,14 @@ export function answerWithPurrSight(rawQuery: string): {
         : PROPERTIES;
       const lowest = [...pool].sort((a, b) => a.price - b.price)[0];
       return {
-        text: `No ${mentionedType ? mentionedType.toLowerCase() + ' ' : ''}sample listings sit under ${label}. The lowest entry option is ${lowest.title} in ${lowest.locality} at ${formatINRCompact(lowest.price)}.`,
+        text: `No ${mentionedType ? mentionedType.toLowerCase() + ' ' : ''}listings sit under ${label}. The lowest entry option is ${lowest.title} in ${lowest.locality} at ${formatINRCompact(lowest.price)}.`,
         highlights: [formatPropertyLine(lowest)],
         matchedProperties: [lowest],
       };
     }
 
     return {
-      text: `Found ${matches.length} ${mentionedType ? mentionedType.toLowerCase() + ' ' : ''}sample ${matches.length === 1 ? 'listing' : 'listings'} under ${label} (illustrative sample data), led by ${matches[0].title} (${matches[0].locality}) at ${matches[0].rentalYield}% yield.`,
+      text: `Found ${matches.length} ${mentionedType ? mentionedType.toLowerCase() + ' ' : ''}${matches.length === 1 ? 'listing' : 'listings'} under ${label} (illustrative sample data), led by ${matches[0].title} (${matches[0].locality}) at ${matches[0].rentalYield}% yield.`,
       highlights: matches.slice(0, 4).map(formatPropertyLine),
       matchedProperties: matches.slice(0, 3),
     };
@@ -189,7 +189,7 @@ export function answerWithPurrSight(rawQuery: string): {
       (a, b) => b.rentalYield - a.rentalYield
     );
     return {
-      text: `${loc} includes ${locProps.length} illustrative properties averaging ${snap.avgYield}% gross yield, ₹${snap.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft, and ${snap.avgCagr}% 5-year CAGR (avg Score ${snap.avgScore}/100).`,
+      text: `${loc} averages ${snap.avgYield}% gross yield, ₹${snap.avgPricePerSqFt.toLocaleString('en-IN')}/sq ft, and ${snap.avgCagr}% 5-year CAGR (avg Score ${snap.avgScore}/100).`,
       highlights: locProps.slice(0, 4).map(formatPropertyLine),
       matchedProperties: locProps.slice(0, 3),
     };
@@ -201,7 +201,7 @@ export function answerWithPurrSight(rawQuery: string): {
       (a, b) => b.investmentScore - a.investmentScore
     );
     return {
-      text: `Our dataset holds ${matches.length} illustrative ${mentionedType.toLowerCase()} listings ranging from ${formatINRCompact(Math.min(...matches.map((m) => m.price)))} to ${formatINRCompact(Math.max(...matches.map((m) => m.price)))}.`,
+      text: `Highlighted ${mentionedType.toLowerCase()} listings span ${formatINRCompact(Math.min(...matches.map((m) => m.price)))} to ${formatINRCompact(Math.max(...matches.map((m) => m.price)))}.`,
       highlights: matches.slice(0, 4).map(formatPropertyLine),
       matchedProperties: matches.slice(0, 3),
     };
@@ -234,7 +234,7 @@ export function answerWithPurrSight(rawQuery: string): {
   if (lower.includes('growth') || lower.includes('appreciation') || lower.includes('cagr')) {
     const sorted = [...PROPERTIES].sort((a, b) => b.trend5YrCagr - a.trend5YrCagr);
     return {
-      text: `${sorted[0].title} (${sorted[0].locality}) shows the strongest 5-year appreciation trend at ${sorted[0].trend5YrCagr}% CAGR across our illustrative sample dataset.`,
+      text: `${sorted[0].title} (${sorted[0].locality}) shows the strongest 5-year appreciation trend at ${sorted[0].trend5YrCagr}% CAGR across our illustrative Jaipur market index.`,
       highlights: sorted.slice(0, 4).map(formatPropertyLine),
       matchedProperties: sorted.slice(0, 3),
     };
@@ -248,16 +248,16 @@ export function answerWithPurrSight(rawQuery: string): {
       (a, b) => b.rentalYield - a.rentalYield
     );
     return {
-      text: `There are ${matches.length} illustrative ${bhkNum} BHK ${matches.length === 1 ? 'listing' : 'listings'} spanning ${formatINRCompact(Math.min(...matches.map((m) => m.price)))} to ${formatINRCompact(Math.max(...matches.map((m) => m.price)))}.`,
+      text: `Found ${matches.length} ${bhkNum} BHK ${matches.length === 1 ? 'listing' : 'listings'} spanning ${formatINRCompact(Math.min(...matches.map((m) => m.price)))} to ${formatINRCompact(Math.max(...matches.map((m) => m.price)))}.`,
       highlights: matches.slice(0, 4).map(formatPropertyLine),
       matchedProperties: matches.slice(0, 3),
     };
   }
 
-  // 10. Honest dataset-grounded fallback
+  // 10. Grounded fallback
   const topYield = [...PROPERTIES].sort((a, b) => b.rentalYield - a.rentalYield)[0];
   return {
-    text: `PurrSight AI answers directly from PropCat's Jaipur market index (${JAIPUR_LOCALITIES.join(', ')}). Ask about top yields (${topYield.title} at ${topYield.rentalYield}%), villas under ₹2 Cr, 1–5 BHK options, or any locality comparison.`,
+    text: `Prop AI answers directly from PropCat's Jaipur market index (${JAIPUR_LOCALITIES.join(', ')}). Ask about top yields (${topYield.title} at ${topYield.rentalYield}%), villas under ₹2 Cr, 1–5 BHK options, or any locality comparison.`,
     highlights: snapshots
       .slice(0, 5)
       .map(

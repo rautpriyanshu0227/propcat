@@ -217,7 +217,7 @@ export function ExplorePage({
               Property Explorer <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#4A2F27]">
-              Explore <span className="proper-j">J</span>aipur Properties
+              Explore Jaipur Properties
             </h1>
           </div>
 
@@ -293,7 +293,7 @@ export function ExplorePage({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h2 className="text-lg font-semibold text-[#4A2F27]">
-                Mood Match · What’s Your <span className="proper-j">J</span>aipur Buying Mood?
+                Mood Match · What’s Your Jaipur Buying Mood?
               </h2>
               <p className="text-xs text-[#7A564B]">
                 Pick a mood to filter listings tailored to your goal, or select All Moods.
@@ -525,7 +525,7 @@ export function ExplorePage({
           <div className="bg-[#FFFBF0] rounded-3xl border border-[#4A2F27]/12 p-12 text-center shadow-sm">
             <SleepyCatEmptyState />
             <p className="mt-3 text-base font-semibold text-[#4A2F27]">
-              No <span className="proper-j">J</span>aipur properties match your current filters
+              No Jaipur properties match your current filters
             </p>
             <p className="mt-2 text-sm text-[#7A564B] max-w-md mx-auto">
               Try raising the ₹{formatINRExact(maxBudgetLakhs * 100000).replace('₹', '')} budget

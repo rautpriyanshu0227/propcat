@@ -5,11 +5,11 @@ import { PropCatLogo } from './PropCatLogo';
 
 interface NavbarProps {
   savedCount: number;
-  onOpenPurrSight: () => void;
+  onOpenPropAI: () => void;
   onLogoClick: () => void;
 }
 
-export function Navbar({ savedCount, onOpenPurrSight, onLogoClick }: NavbarProps) {
+export function Navbar({ savedCount, onOpenPropAI, onLogoClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -67,10 +67,10 @@ export function Navbar({ savedCount, onOpenPurrSight, onLogoClick }: NavbarProps
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={onOpenPurrSight}
+            onClick={onOpenPropAI}
             className="btn-happy hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#E86A92] hover:bg-[#D6557F] rounded-full shadow-[0_8px_20px_-6px_rgba(232,106,146,0.55)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86A92] focus-visible:ring-offset-2"
           >
-            PurrSight AI
+            Prop AI
           </button>
 
           <button
@@ -109,11 +109,11 @@ export function Navbar({ savedCount, onOpenPurrSight, onLogoClick }: NavbarProps
             type="button"
             onClick={() => {
               setMobileOpen(false);
-              onOpenPurrSight();
+              onOpenPropAI();
             }}
             className="btn-happy w-full mt-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#E86A92] hover:bg-[#D6557F] cursor-pointer"
           >
-            Ask PurrSight AI
+            Ask Prop AI
           </button>
         </div>
       )}

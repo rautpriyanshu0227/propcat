@@ -119,7 +119,7 @@ export function MotionHero({ onBurst }: MotionHeroProps) {
             <div>
               <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFBF0]/90 border border-[#E86A92]/30 text-xs font-semibold text-[#E86A92] mb-3.5 shadow-xs">
                 <span>
-                  <span className="proper-j">J</span>aipur Property Intelligence
+                  Jaipur Property Intelligence
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="text-[#7A564B]">{SAMPLE_DATA_LABEL}</span>
@@ -129,12 +129,12 @@ export function MotionHero({ onBurst }: MotionHeroProps) {
                 className="font-semibold tracking-tight text-[#4A2F27] leading-[1.08]"
                 style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.3rem)', textWrap: 'balance' }}
               >
-                See Beyond the Property in <span className="proper-j">J</span>aipur’s Pastel
+                See Beyond the Property in Jaipur’s Pastel
                 Corridors.
               </h1>
 
               <p className="mt-4 text-base text-[#6A4A40] leading-relaxed max-w-xl">
-                Explore curated homes across <span className="proper-j">J</span>aipur’s key
+                Explore curated homes across Jaipur’s key
                 neighbourhoods from ₹15 Lakh to ₹6 Crore with transparent rental yields and
                 5-year price math.
               </p>

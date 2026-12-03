@@ -3,22 +3,22 @@ import { useNavigate } from 'react-router-dom';
 import { X, Send, ArrowUpRight } from 'lucide-react';
 import {
   SUGGESTED_QUESTIONS,
-  answerWithPurrSight,
-  type PurrSightMessage,
-} from '../utils/purrSightAi';
+  answerWithPropAI,
+  type PropAIMessage,
+} from '../utils/propAi';
 import { SAMPLE_DATA_LABEL, formatINRCompact } from '../data/properties';
 import { notifyTypingActivity } from './HappyEffects';
 
-interface PurrSightAIChatProps {
+interface PropAIChatProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-const INITIAL_MESSAGES: PurrSightMessage[] = [
+const INITIAL_MESSAGES: PropAIMessage[] = [
   {
     id: 'welcome',
     sender: 'assistant',
-    text: `Meow! I'm PurrSight AI — PropCat's insight whisker. Ask me about Jaipur homes, neighbourhood comparisons, rental yields, ₹15L–₹6Cr budgets, or score math.`,
+    text: `Meow! I'm Prop AI — PropCat's property assistant. Ask me about Jaipur homes, neighbourhood comparisons, rental yields, ₹15L–₹6Cr budgets, or score math.`,
   },
 ];
 
@@ -48,9 +48,9 @@ function CatAvatar({ size = 24 }: { size?: number }) {
   );
 }
 
-export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) {
+export function PropAIChat({ isOpen, onOpenChange }: PropAIChatProps) {
   const navigate = useNavigate();
-  const [messages, setMessages] = useState<PurrSightMessage[]>(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState<PropAIMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -73,14 +73,14 @@ export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) 
     const trimmed = questionText.trim();
     if (!trimmed) return;
 
-    const userMsg: PurrSightMessage = {
+    const userMsg: PropAIMessage = {
       id: `user-${Date.now()}`,
       sender: 'user',
       text: trimmed,
     };
 
-    const reply = answerWithPurrSight(trimmed);
-    const botMsg: PurrSightMessage = {
+    const reply = answerWithPropAI(trimmed);
+    const botMsg: PropAIMessage = {
       id: `bot-${Date.now() + 1}`,
       sender: 'assistant',
       text: reply.text,
@@ -103,20 +103,20 @@ export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) 
         <button
           type="button"
           onClick={() => onOpenChange(true)}
-          aria-label="Open PurrSight AI property assistant"
+          aria-label="Open Prop AI property assistant"
           className="btn-happy fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 h-12 pl-3 pr-5 rounded-full bg-[#E86A92] hover:bg-[#D6557F] text-white shadow-[0_12px_30px_-8px_rgba(232,106,146,0.58)] inline-flex items-center gap-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86A92] focus-visible:ring-offset-2"
         >
           <span className="w-7 h-7 rounded-full bg-[#FFFBF0] flex items-center justify-center">
             <CatAvatar size={22} />
           </span>
-          <span className="whitespace-nowrap">PurrSight AI</span>
+          <span className="whitespace-nowrap">Prop AI</span>
         </button>
       )}
 
       {isOpen && (
         <div
           role="dialog"
-          aria-label="PurrSight AI Jaipur Property Assistant"
+          aria-label="Prop AI Jaipur Property Assistant"
           className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[410px] max-h-[82vh] bg-[#FFFBF0] rounded-3xl border border-[#E86A92]/30 shadow-2xl flex flex-col overflow-hidden page-fade-up"
         >
           <div className="px-5 py-4 bg-gradient-to-r from-[#E86A92] to-[#D95983] text-white flex items-center justify-between gap-3">
@@ -125,7 +125,7 @@ export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) 
                 <CatAvatar size={24} />
               </span>
               <div>
-                <div className="text-sm font-semibold">PurrSight AI</div>
+                <div className="text-sm font-semibold">Prop AI</div>
                 <div className="text-[11px] text-[#FFF3C4]">
                   PropCat Insights · {SAMPLE_DATA_LABEL}
                 </div>
@@ -134,7 +134,7 @@ export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) 
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              aria-label="Close PurrSight AI chat"
+              aria-label="Close Prop AI chat"
               className="w-8 h-8 rounded-full hover:bg-white/20 inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -220,8 +220,8 @@ export function PurrSightAIChat({ isOpen, onOpenChange }: PurrSightAIChatProps) 
                 setInput(e.target.value);
                 notifyTypingActivity();
               }}
-              placeholder="Ask PurrSight AI about yields, villas, or ₹15L–₹6Cr..."
-              aria-label="Ask PurrSight AI a question"
+              placeholder="Ask Prop AI about yields, villas, or ₹15L–₹6Cr..."
+              aria-label="Ask Prop AI a question"
               className="flex-1 h-10 px-4 rounded-full bg-white border border-[#4A2F27]/15 text-xs sm:text-sm text-[#4A2F27] placeholder:text-[#967367] focus:outline-none focus:ring-2 focus:ring-[#E86A92]"
             />
             <button

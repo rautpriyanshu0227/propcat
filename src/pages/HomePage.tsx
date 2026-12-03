@@ -33,9 +33,9 @@ const STEPS = [
   },
   {
     num: '03',
-    title: 'Compare & Ask PurrSight AI',
+    title: 'Compare & Ask Prop AI',
     detail:
-      'Compare any two homes side by side, shortlist favourites with happy paw bursts, or ask PurrSight AI for instant market insights.',
+      'Compare any two homes side by side, shortlist favourites with happy paw bursts, or ask Prop AI for instant market insights.',
   },
 ];
 
@@ -67,7 +67,7 @@ export function HomePage({
                 Featured Residences <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2F27]">
-                Highlighted <span className="proper-j">J</span>aipur Homes
+                Highlighted Jaipur Homes
               </h2>
             </div>
 
@@ -137,11 +137,11 @@ export function HomePage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#4A2F27]/10">
             <div>
               <p className="text-xs font-semibold text-[#E86A92] tracking-wide mb-2">
-                <span className="proper-j">J</span>aipur Micro-Markets{' '}
+                Jaipur Micro-Markets{' '}
                 <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2F27]">
-                Browse by <span className="proper-j">J</span>aipur Locality
+                Browse by Jaipur Locality
               </h2>
             </div>
 
@@ -203,13 +203,13 @@ export function HomePage({
           <div className="rounded-[32px] bg-gradient-to-br from-[#FFF3C4]/85 via-[#FFFBF0] to-[#FFD6E0]/85 border border-[#E86A92]/25 shadow-[0_18px_44px_-22px_rgba(232,106,146,0.3)] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <p className="text-xs font-semibold text-[#E86A92] mb-2">
-                Transparent <span className="proper-j">J</span>aipur Research
+                Transparent Jaipur Research
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2F27]">
                 Ready to spot a purr-fect yield opportunity?
               </h2>
               <p className="mt-2.5 text-sm text-[#6A4A40] leading-relaxed">
-                Explore curated <span className="proper-j">J</span>aipur residences, take the Mood
+                Explore curated Jaipur residences, take the Mood
                 Match quiz, or compare any two homes side by side.
               </p>
             </div>

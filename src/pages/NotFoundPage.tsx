@@ -43,8 +43,8 @@ export function NotFoundPage() {
             Even our rooftop cat couldn’t spot this page
           </h1>
           <p className="mt-3 text-sm text-[#6A4A40] leading-relaxed">
-            The address you followed doesn’t match any of our <span className="proper-j">J</span>
-            aipur listings or market dashboards. Let’s head back to sunny ground.
+            The address you followed doesn’t match any of our Jaipur listings or market
+            dashboards. Let’s head back to sunny ground.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

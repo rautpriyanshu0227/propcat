@@ -30,7 +30,7 @@ export function SavedPage({
               Your Browser Shortlist <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#4A2F27]">
-              Saved <span className="proper-j">J</span>aipur Properties
+              Saved Jaipur Properties
             </h1>
           </div>
 
@@ -59,7 +59,7 @@ export function SavedPage({
               Your shortlist is resting quietly
             </h2>
             <p className="mt-2.5 text-sm text-[#7A564B] max-w-md mx-auto leading-relaxed">
-              Tap the heart icon on any <span className="proper-j">J</span>aipur home to save it in
+              Tap the heart icon on any Jaipur home to save it in
               your browser shortlist and trigger a celebratory paw burst.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

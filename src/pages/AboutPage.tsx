@@ -88,7 +88,7 @@ export function AboutPage() {
             </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-[#4A2F27]">The PropCat Idea</h2>
             <p className="mt-3 text-sm sm:text-base text-[#6A4A40] leading-relaxed">
-              Every <span className="proper-j">J</span>aipur listing exposes its formula openly:
+              Every Jaipur listing exposes its formula openly:
               Gross Rental Yield = (Annual Rent ÷ Price) × 100, a 5-year rate curve, nearby
               transit, and transparent Investment Score weights—no login or backend required.
             </p>
@@ -210,7 +210,7 @@ export function AboutPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#4A2F27]/10">
             <div>
               <p className="text-xs font-semibold text-[#E86A92] tracking-wide mb-1.5">
-                Roadmap Beyond <span className="proper-j">J</span>aipur
+                Roadmap Beyond Jaipur
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#4A2F27]">
                 Coming Soon Cities

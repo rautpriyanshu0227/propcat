@@ -240,11 +240,11 @@ export function InsightsPage() {
                 Market Intelligence <span aria-hidden="true">·</span> {SAMPLE_DATA_LABEL}
               </p>
               <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#4A2F27]">
-                <span className="proper-j">J</span>aipur Market Insights
+                Jaipur Market Insights
               </h1>
             </div>
             <p className="text-sm text-[#6A4A40] max-w-md leading-relaxed">
-              Live analytics across <span className="proper-j">J</span>aipur’s residential
+              Live analytics across Jaipur’s residential
               corridors, property formats, and budgets from ₹15L to ₹6Cr.
             </p>
           </div>
@@ -439,7 +439,7 @@ export function InsightsPage() {
                 Average Gross Rental Yield by Locality (%)
               </h2>
               <p className="text-xs text-[#7A564B]">
-                {SAMPLE_DATA_LABEL} · Computed across <span className="proper-j">J</span>aipur’s active residential corridors
+                {SAMPLE_DATA_LABEL} · Computed across Jaipur’s active residential corridors
               </p>
             </div>
             <span className="px-3.5 py-1 rounded-full bg-[#FFD6E0]/75 text-xs font-semibold text-[#4A2F27] tabular-nums self-start">
@@ -515,7 +515,7 @@ export function InsightsPage() {
                 <span>Locality Price Trends (2022–2026 ₹ / sq ft)</span>
               </h2>
               <p className="text-xs text-[#7A564B] mt-0.5">
-                {SAMPLE_DATA_LABEL} · Average capital rate per sq ft across <span className="proper-j">J</span>aipur corridors
+                {SAMPLE_DATA_LABEL} · Average capital rate per sq ft across Jaipur corridors
               </p>
             </div>
           </div>
@@ -676,7 +676,7 @@ export function InsightsPage() {
             <div className="flex items-center justify-between gap-2 mb-4">
               <div>
                 <h2 className="text-lg sm:text-xl font-semibold text-[#4A2F27]">
-                  <span className="proper-j">J</span>aipur Corridor Pin Map
+                  Jaipur Corridor Pin Map
                 </h2>
                 <p className="text-xs text-[#7A564B]">
                   Click any corridor pin to inspect its sample benchmark summary

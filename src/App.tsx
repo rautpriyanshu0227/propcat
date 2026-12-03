@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { PurrSightAIChat } from './components/PurrSightAIChat';
+import { PropAIChat } from './components/PropAIChat';
 import { CatCursor } from './components/CatCursor';
 import { LoadingScreen } from './components/LoadingScreen';
 import { SaveConfetti, type ConfettiBurst } from './components/SaveConfetti';
@@ -54,7 +54,7 @@ function AppShell() {
     PROPERTIES[0].id,
     PROPERTIES[10]?.id ?? PROPERTIES[1].id,
   ]);
-  const [purrSightOpen, setPurrSightOpen] = useState(false);
+  const [propAiOpen, setPropAiOpen] = useState(false);
   const [confettiBursts, setConfettiBursts] = useState<ConfettiBurst[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [paradeId, setParadeId] = useState(0);
@@ -152,7 +152,7 @@ function AppShell() {
 
       <Navbar
         savedCount={savedIds.length}
-        onOpenPurrSight={() => setPurrSightOpen(true)}
+        onOpenPropAI={() => setPropAiOpen(true)}
         onLogoClick={handleLogoTap}
       />
 
@@ -226,7 +226,7 @@ function AppShell() {
 
       <PeekingMascotCat />
 
-      <PurrSightAIChat isOpen={purrSightOpen} onOpenChange={setPurrSightOpen} />
+      <PropAIChat isOpen={propAiOpen} onOpenChange={setPropAiOpen} />
 
       <SaveConfetti bursts={confettiBursts} />
 
